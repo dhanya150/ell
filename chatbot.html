@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Assistant - Agricultural Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>🤖 AI Crop Assistant</h1>
+                    <p class="subtitle">Ask questions about your crop management and get instant insights</p>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn-header">📊 Dashboard</a>
+                    <a href="setup.html" class="btn-header">⚙️ Setup</a>
+                    <a href="irrigation.html" class="btn-header">💧 Irrigation</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-section">
+            <div class="chat-container">
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message welcome-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hello! 👋 I'm your AI Crop Assistant. I can help you with:</p>
+                            <ul style="margin: 10px 0; padding-left: 20px;">
+                                <li>Crop care and maintenance tips</li>
+                                <li>Watering and irrigation guidance</li>
+                                <li>Soil parameter optimization</li>
+                                <li>Pest and disease management</li>
+                                <li>Fertilizer recommendations</li>
+                                <li>General agricultural advice</li>
+                            </ul>
+                            <p>Ask me anything about your crops! 🌱</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Questions -->
+                <div class="quick-questions" id="quick-questions">
+                    <p>Quick Questions:</p>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-question="How often should I water my tomatoes?">💧 Watering Tips</button>
+                        <button class="quick-btn" data-question="What is the ideal soil pH for vegetables?">⚗️ Soil Parameters</button>
+                        <button class="quick-btn" data-question="How do I prevent common crop diseases?">🛡️ Pest Control</button>
+                        <button class="quick-btn" data-question="What nutrients does my crop need?">🌱 Fertilizer</button>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-section">
+                    <form id="chat-form" class="chat-input-form">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            class="chat-input" 
+                            placeholder="Ask me about your crop... (e.g., 'How do I increase nitrogen in soil?')"
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="send-btn">
+                            <span>Send</span>
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </form>
+                    <p class="input-hint">💡 Tip: Be specific about your question for better answers</p>
+                </div>
+            </div>
+
+            <!-- Sidebar Info -->
+            <div class="chat-sidebar">
+                <div class="sidebar-card current-crop-card">
+                    <h3>📍 Current Crop</h3>
+                    <div id="sidebar-crop-info" class="sidebar-content">
+                        <p class="sidebar-placeholder">No crop selected</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-card parameters-card">
+                    <h3>📊 Current Parameters</h3>
+                    <div id="sidebar-parameters" class="sidebar-content">
+                        <div class="param-mini">
+                            <span>🌡️ Temp:</span>
+                            <span id="mini-temp">--°C</span>
+                        </div>
+                        <div class="param-mini">
+                            <span>💧 Humidity:</span>
+                            <span id="mini-humidity">--%</span>
+                        </div>
+                        <div class="param-mini">
+                            <span>⚗️ pH:</span>
+                            <span id="mini-ph">--</span>
+                        </div>
+                        <div class="param-mini">
+                            <span>🌱 N:</span>
+                            <span id="mini-n">-- mg/kg</span>
+                        </div>
+                        <div class="param-mini">
+                            <span>P:</span>
+                            <span id="mini-p">-- mg/kg</span>
+                        </div>
+                        <div class="param-mini">
+                            <span>K:</span>
+                            <span id="mini-k">-- mg/kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card help-card">
+                    <h3>❓ Help</h3>
+                    <div class="sidebar-content">
+                        <p class="help-text">Ask about:</p>
+                        <ul class="help-list">
+                            <li>Watering schedules</li>
+                            <li>Soil management</li>
+                            <li>Nutrient balance</li>
+                            <li>Disease prevention</li>
+                            <li>Pest control</li>
+                            <li>Seasonal care</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sidebar-card conversation-card">
+                    <h3>💬 Conversation</h3>
+                    <button id="clear-history-btn" class="clear-btn">Clear History</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Panel -->
+        <div class="info-panel">
+            <h2>📚 How to Use the AI Assistant</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">1️⃣</div>
+                    <div class="info-text">
+                        <h4>Ask Questions</h4>
+                        <p>Type any question about crop management, watering, soil care, or farming practices.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">2️⃣</div>
+                    <div class="info-text">
+                        <h4>Get Insights</h4>
+                        <p>Receive detailed answers based on crop data and agricultural expertise.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">3️⃣</div>
+                    <div class="info-text">
+                        <h4>Apply Knowledge</h4>
+                        <p>Use the recommendations to optimize your crop management system.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">4️⃣</div>
+                    <div class="info-text">
+                        <h4>Track Results</h4>
+                        <p>Monitor your crop performance in the dashboard to see improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Setup - Agricultural Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="setup-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>🌾 Crop Setup Configuration</h1>
+                    <p class="subtitle">Configure a new crop bed for monitoring</p>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn-header">📊 Dashboard</a>
+                    <a href="chatbot.html" class="btn-header">🤖 AI Assistant</a>
+                    <a href="irrigation.html" class="btn-header">💧 Irrigation</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="setup-container">
+            <div class="setup-card">
+                <h2>New Crop Setup</h2>
+                
+                <form id="crop-form" class="crop-form">
+                    <!-- Bed Name -->
+                    <div class="form-group">
+                        <label for="bed-name">
+                            <span class="label-icon">🛏️</span>
+                            Bed Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="bed-name" 
+                            name="bed-name"
+                            placeholder="e.g., North Field Bed 1, Greenhouse A"
+                            required
+                            maxlength="50"
+                        >
+                        <small>Give your crop bed a unique identifier (max 50 characters)</small>
+                    </div>
+
+                    <!-- Crop Type -->
+                    <div class="form-group">
+                        <label for="crop-type">
+                            <span class="label-icon">🌱</span>
+                            Crop Type
+                        </label>
+                        <select id="crop-type" name="crop-type" required>
+                            <option value="">-- Select a crop --</option>
+                            <optgroup label="Vegetables">
+                                <option value="tomato">Tomato</option>
+                                <option value="cucumber">Cucumber</option>
+                                <option value="pepper">Pepper</option>
+                                <option value="lettuce">Lettuce</option>
+                                <option value="spinach">Spinach</option>
+                                <option value="carrot">Carrot</option>
+                                <option value="onion">Onion</option>
+                                <option value="cabbage">Cabbage</option>
+                            </optgroup>
+                            <optgroup label="Fruits">
+                                <option value="strawberry">Strawberry</option>
+                                <option value="melon">Melon</option>
+                                <option value="watermelon">Watermelon</option>
+                                <option value="grape">Grape</option>
+                            </optgroup>
+                            <optgroup label="Grains">
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="maize">Maize</option>
+                                <option value="barley">Barley</option>
+                            </optgroup>
+                            <optgroup label="Herbs">
+                                <option value="basil">Basil</option>
+                                <option value="mint">Mint</option>
+                                <option value="parsley">Parsley</option>
+                                <option value="thyme">Thyme</option>
+                            </optgroup>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Dimensions Section -->
+                    <div class="form-group">
+                        <label>
+                            <span class="label-icon">📏</span>
+                            Bed Dimensions
+                        </label>
+                        
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="dimension-mode" 
+                                    value="preset"
+                                    checked
+                                >
+                                <span class="radio-text">Use Standard Size</span>
+                            </label>
+                            <label class="radio-label">
+                                <input 
+                                    type="radio" 
+                                    name="dimension-mode" 
+                                    value="manual"
+                                >
+                                <span class="radio-text">Enter Custom Dimensions</span>
+                            </label>
+                        </div>
+
+                        <!-- Preset Dimensions -->
+                        <div id="preset-dimensions" class="dimension-mode active">
+                            <select id="preset-size" name="preset-size">
+                                <option value="">-- Select bed size --</option>
+                                <option value="small">Small (2m × 1m)</option>
+                                <option value="medium">Medium (4m × 2m)</option>
+                                <option value="large">Large (6m × 3m)</option>
+                                <option value="xlarge">Extra Large (10m × 5m)</option>
+                            </select>
+                        </div>
+
+                        <!-- Manual Dimensions -->
+                        <div id="manual-dimensions" class="dimension-mode">
+                            <div class="dimension-inputs">
+                                <div>
+                                    <label for="length">Length (m)</label>
+                                    <input 
+                                        type="number" 
+                                        id="length" 
+                                        name="length"
+                                        placeholder="e.g., 4"
+                                        step="0.1"
+                                        min="0.1"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="width">Width (m)</label>
+                                    <input 
+                                        type="number" 
+                                        id="width" 
+                                        name="width"
+                                        placeholder="e.g., 2"
+                                        step="0.1"
+                                        min="0.1"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="depth">Depth (m)</label>
+                                    <input 
+                                        type="number" 
+                                        id="depth" 
+                                        name="depth"
+                                        placeholder="e.g., 0.5"
+                                        step="0.1"
+                                        min="0.1"
+                                    >
+                                </div>
+                            </div>
+                            <div class="area-display" id="area-display"></div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label for="notes">
+                            <span class="label-icon">📝</span>
+                            Notes (Optional)
+                        </label>
+                        <textarea 
+                            id="notes" 
+                            name="notes"
+                            placeholder="Add any additional information about this crop bed..."
+                            rows="4"
+                            maxlength="500"
+                        ></textarea>
+                        <small id="char-count">0/500</small>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="form-buttons">
+                        <button type="reset" class="btn-secondary">Clear Form</button>
+                        <button type="submit" class="btn-primary">Save Crop Setup</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Active Crops Display -->
+            <div class="active-crops-card">
+                <h2>Active Crop Beds</h2>
+                <div id="crops-list" class="crops-list">
+                    <p class="no-crops">No crop beds configured yet.</p>
+                </div>
+                <a href="index.html" class="btn-back">← Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="setup-script.js"></script>
+</body>
+</html>

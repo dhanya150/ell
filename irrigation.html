@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation Management - Agricultural Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="irrigation-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>💧 Irrigation Management System</h1>
+                    <p class="subtitle">Water scheduling and soil parameter monitoring</p>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="btn-header">📊 Dashboard</a>
+                    <a href="setup.html" class="btn-header">⚙️ Crop Setup</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="mode-selector">
+                <h3>💧 Irrigation Mode</h3>
+                <div class="mode-buttons">
+                    <button id="manual-mode-btn" class="mode-btn active" data-mode="manual">
+                        🎮 Manual Mode
+                    </button>
+                    <button id="auto-mode-btn" class="mode-btn" data-mode="auto">
+                        🤖 Automatic Mode
+                    </button>
+                </div>
+            </div>
+
+            <!-- Manual Mode Controls -->
+            <div id="manual-controls" class="mode-controls active">
+                <div class="control-section">
+                    <h4>Manual Water Control</h4>
+                    <div class="control-actions">
+                        <button id="start-watering-btn" class="btn-water-start">
+                            ▶️ Start Watering
+                        </button>
+                        <button id="stop-watering-btn" class="btn-water-stop" disabled>
+                            ⏹️ Stop Watering
+                        </button>
+                    </div>
+                    <div class="watering-status" id="watering-status">
+                        Status: <span class="status-text">Idle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automatic Mode Controls -->
+            <div id="auto-controls" class="mode-controls">
+                <div class="control-section">
+                    <h4>Automatic Schedule Settings</h4>
+                    <div class="schedule-inputs">
+                        <div class="input-group">
+                            <label for="watering-interval">Watering Interval (hours)</label>
+                            <input type="number" id="watering-interval" min="1" max="48" value="24" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="watering-duration">Duration (minutes)</label>
+                            <input type="number" id="watering-duration" min="1" max="120" value="30" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="soil-moisture-threshold">Soil Moisture Threshold (%)</label>
+                            <input type="number" id="soil-moisture-threshold" min="10" max="80" value="50" step="5">
+                        </div>
+                    </div>
+                    <button id="apply-schedule-btn" class="btn-apply">✓ Apply Schedule</button>
+                    <div class="schedule-status" id="schedule-status"></div>
+                </div>
+            </div>
+
+            <!-- Threshold Alerts -->
+            <div class="threshold-panel">
+                <h4>⚠️ Parameter Thresholds</h4>
+                <div class="threshold-grid">
+                    <div class="threshold-item">
+                        <label for="temp-threshold-min">Temperature Min (°C)</label>
+                        <input type="number" id="temp-threshold-min" value="10" step="0.5">
+                    </div>
+                    <div class="threshold-item">
+                        <label for="temp-threshold-max">Temperature Max (°C)</label>
+                        <input type="number" id="temp-threshold-max" value="35" step="0.5">
+                    </div>
+                    <div class="threshold-item">
+                        <label for="humidity-threshold-min">Humidity Min (%)</label>
+                        <input type="number" id="humidity-threshold-min" value="30" step="1">
+                    </div>
+                    <div class="threshold-item">
+                        <label for="humidity-threshold-max">Humidity Max (%)</label>
+                        <input type="number" id="humidity-threshold-max" value="85" step="1">
+                    </div>
+                    <div class="threshold-item">
+                        <label for="ph-threshold-min">pH Min</label>
+                        <input type="number" id="ph-threshold-min" value="6.0" step="0.1">
+                    </div>
+                    <div class="threshold-item">
+                        <label for="ph-threshold-max">pH Max</label>
+                        <input type="number" id="ph-threshold-max" value="7.5" step="0.1">
+                    </div>
+                </div>
+                <button id="save-thresholds-btn" class="btn-apply">Save Thresholds</button>
+            </div>
+        </div>
+
+        <!-- Alerts and Warnings Section -->
+        <div class="alerts-section">
+            <h2>⚠️ Active Alerts & Warnings</h2>
+            <div id="alerts-container" class="alerts-container">
+                <div class="no-alerts">No alerts at this time</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="irrigation-grid">
+            <!-- Next Scheduled Watering -->
+            <div class="info-card next-watering">
+                <h3>⏰ Next Scheduled Watering</h3>
+                <div id="next-watering-info" class="info-content">
+                    <p class="info-placeholder">No scheduled watering</p>
+                </div>
+            </div>
+
+            <!-- Current Watering Session -->
+            <div class="info-card current-session">
+                <h3>💧 Current Watering Session</h3>
+                <div id="current-session-info" class="info-content">
+                    <p class="info-placeholder">No active watering</p>
+                </div>
+            </div>
+
+            <!-- Watering History -->
+            <div class="info-card history-card">
+                <h3>📜 Watering History (Last 10)</h3>
+                <div class="history-content">
+                    <div id="watering-history" class="watering-history">
+                        <p class="no-history">No watering records yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil Parameter Status -->
+            <div class="info-card parameters-card">
+                <h3>🌱 Current Soil Parameters</h3>
+                <div id="parameters-display" class="parameters-display">
+                    <div class="parameter-item">
+                        <span class="param-label">Temperature</span>
+                        <span class="param-value" id="param-temp">-- °C</span>
+                        <span class="param-status" id="temp-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">Humidity</span>
+                        <span class="param-value" id="param-humidity">-- %</span>
+                        <span class="param-status" id="humidity-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">pH Level</span>
+                        <span class="param-value" id="param-ph">--</span>
+                        <span class="param-status" id="ph-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">Rainfall</span>
+                        <span class="param-value" id="param-rainfall">-- mm</span>
+                        <span class="param-status" id="rainfall-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">Nitrogen (N)</span>
+                        <span class="param-value" id="param-n">-- mg/kg</span>
+                        <span class="param-status" id="n-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">Phosphorus (P)</span>
+                        <span class="param-value" id="param-p">-- mg/kg</span>
+                        <span class="param-status" id="p-status"></span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">Potassium (K)</span>
+                        <span class="param-value" id="param-k">-- mg/kg</span>
+                        <span class="param-status" id="k-status"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="irrigation-script.js"></script>
+</body>
+</html>

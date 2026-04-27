@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Data Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1>🌱 Real-Time Sensor Monitoring Dashboard</h1>
+                    <p class="subtitle">Agricultural IoT Data Collection System</p>
+                </div>
+                <div class="header-actions">
+                    <a href="chatbot.html" class="btn-setup">🤖 AI Assistant</a>
+                    <a href="irrigation.html" class="btn-setup">💧 Irrigation</a>
+                    <a href="setup.html" class="btn-setup">⚙️ Crop Setup</a>
+                </div>
+            </div>
+            <div class="current-crop-display" id="current-crop-display"></div>
+        </header>
+        
+        <div class="connection-panel">
+            <div class="connection-info">
+                <label for="server-url">Microcontroller URL:</label>
+                <input type="text" id="server-url" placeholder="ws://192.168.1.100:8080" value="ws://localhost:8080">
+                <button id="connect-btn" class="btn-connect">Connect</button>
+            </div>
+            <div class="status-indicator">
+                <span id="status" class="status-light offline"></span>
+                <span id="status-text">Disconnected</span>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Temperature Card -->
+            <div class="sensor-card temperature">
+                <div class="card-header">
+                    <h2>🌡️ Temperature</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="temp">-- °C</p>
+                    <p class="unit">Celsius</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="temp-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Humidity Card -->
+            <div class="sensor-card humidity">
+                <div class="card-header">
+                    <h2>💧 Humidity</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="humidity">-- %</p>
+                    <p class="unit">Relative Humidity</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="humidity-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- pH Level Card -->
+            <div class="sensor-card ph">
+                <div class="card-header">
+                    <h2>⚗️ pH Level</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="ph">--</p>
+                    <p class="unit">Soil pH</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ph-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rainfall Card -->
+            <div class="sensor-card rainfall">
+                <div class="card-header">
+                    <h2>🌧️ Rainfall</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="rainfall">-- mm</p>
+                    <p class="unit">Millimeters</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="rainfall-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nitrogen Card -->
+            <div class="sensor-card npk nitrogen">
+                <div class="card-header">
+                    <h2>N - Nitrogen</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="nitrogen">-- mg/kg</p>
+                    <p class="unit">mg/kg</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="nitrogen-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phosphorus Card -->
+            <div class="sensor-card npk phosphorus">
+                <div class="card-header">
+                    <h2>P - Phosphorus</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="phosphorus">-- mg/kg</p>
+                    <p class="unit">mg/kg</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="phosphorus-progress"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Potassium Card -->
+            <div class="sensor-card npk potassium">
+                <div class="card-header">
+                    <h2>K - Potassium</h2>
+                </div>
+                <div class="card-body">
+                    <p class="value" id="potassium">-- mg/kg</p>
+                    <p class="unit">mg/kg</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="potassium-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="data-log">
+            <h3>📊 Data Log</h3>
+            <div class="log-info">
+                <p>Last Updated: <span id="timestamp">--:--:--</span></p>
+                <p>Data Points Received: <span id="data-count">0</span></p>
+                <button id="clear-log" class="btn-secondary">Clear Log</button>
+            </div>
+            <div class="log-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Temp (°C)</th>
+                            <th>Humidity (%)</th>
+                            <th>pH</th>
+                            <th>Rainfall (mm)</th>
+                            <th>N (mg/kg)</th>
+                            <th>P (mg/kg)</th>
+                            <th>K (mg/kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
